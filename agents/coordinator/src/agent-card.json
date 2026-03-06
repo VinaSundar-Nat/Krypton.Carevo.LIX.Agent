@@ -1,0 +1,41 @@
+{
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "description": "Two-stage LinkedIn job intelligence pipeline. Stage 1 (LinkedInJobExtractorAgent) searches LinkedIn and collects raw job listings. Stage 2 (LinkedInJobTransformerAgent) enriches each listing with LLM-extracted required skills and salary range using Claude 3.5 Haiku on Amazon Bedrock.",
+  "name": "carevo-job-agent",
+  "protocolVersion": "0.2.6",
+  "skills": [
+    {
+      "description": "Two-stage LinkedIn job intelligence pipeline. Stage 1 (LinkedInJobExtractorAgent) searches LinkedIn and collects raw job listings. Stage 2 (LinkedInJobTransformerAgent) enriches each listing with LLM-extracted required skills and salary range using Claude 3.5 Haiku on Amazon Bedrock.",
+      "id": "carevo-job-agent-coordinator",
+      "name": "sequential_coordinator",
+      "tags": [
+        "llm"
+      ]
+    },
+    {
+      "id": "carevo-job-agent-extractor",
+      "name": "extract_linkedin_jobs",
+      "tags": [
+        "llm",
+        "tools"
+      ]
+    },
+    {
+      "id": "carevo-job-agent-transformer",
+      "name": "transform_job_metadata",
+      "tags": [
+        "llm",
+        "tools"
+      ]
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false,
+  "url": "http://localhost:8001",
+  "version": "1.1.0"
+}
